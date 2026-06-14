@@ -1,0 +1,251 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1"]
+
+; ── Root ─────────────────────────────────────────────────────────────────────
+[node name="Main" type="Control"]
+script = ExtResource("1")
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+; ── Background ───────────────────────────────────────────────────────────────
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.102, 0.071, 0.027, 1)
+
+; ── Order banner (top strip) ──────────────────────────────────────────────────
+[node name="OrderBanner" type="Panel" parent="."]
+offset_right = 1280.0
+offset_bottom = 90.0
+
+[node name="OrderLabel" type="Label" parent="OrderBanner"]
+offset_right = 1280.0
+offset_bottom = 90.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.95, 0.85, 1)
+text = "CUSTOMER ORDER"
+
+; ── Steak / pan area (shorter than before to make room for timeline) ──────────
+[node name="SteakArea" type="Control" parent="."]
+offset_left = 100.0
+offset_top = 90.0
+offset_right = 1180.0
+offset_bottom = 380.0
+
+[node name="PanRect" type="ColorRect" parent="SteakArea"]
+offset_right = 1080.0
+offset_bottom = 290.0
+color = Color(0.18, 0.18, 0.18, 1)
+
+; Steak divided into 4 quarters — script displaces them outward on each cut.
+; All 4 start fully adjacent, forming one solid brown rectangle.
+; Size per quarter: 250 × 110. Full steak: 500 × 220, centred in the pan.
+
+[node name="SteakTL" type="ColorRect" parent="SteakArea"]
+offset_left = 290.0
+offset_top = 35.0
+offset_right = 540.0
+offset_bottom = 145.0
+color = Color(0.42, 0.24, 0.09, 1)
+
+[node name="SteakTR" type="ColorRect" parent="SteakArea"]
+offset_left = 540.0
+offset_top = 35.0
+offset_right = 790.0
+offset_bottom = 145.0
+color = Color(0.42, 0.24, 0.09, 1)
+
+[node name="SteakBL" type="ColorRect" parent="SteakArea"]
+offset_left = 290.0
+offset_top = 145.0
+offset_right = 540.0
+offset_bottom = 255.0
+color = Color(0.42, 0.24, 0.09, 1)
+
+[node name="SteakBR" type="ColorRect" parent="SteakArea"]
+offset_left = 540.0
+offset_top = 145.0
+offset_right = 790.0
+offset_bottom = 255.0
+color = Color(0.42, 0.24, 0.09, 1)
+
+; ── Rhythm Timeline ────────────────────────────────────────────────────────────
+; The strip spans x = 100 … 1180 (TL_LEFT=100, TL_W=1080) within this node.
+; TargetMarkers and PlayerMarkers children are sized to match that strip so
+; marker offset_left values map directly to pixel positions along the strip.
+[node name="Timeline" type="Control" parent="."]
+offset_top = 385.0
+offset_right = 1280.0
+offset_bottom = 460.0
+
+; Strip background
+[node name="TimelineBg" type="ColorRect" parent="Timeline"]
+offset_left = 100.0
+offset_top = 12.0
+offset_right = 1180.0
+offset_bottom = 62.0
+color = Color(0.08, 0.07, 0.04, 1)
+
+; Container for yellow target markers (8×50 rects, added by script)
+[node name="TargetMarkers" type="Control" parent="Timeline"]
+offset_left = 100.0
+offset_top = 12.0
+offset_right = 1180.0
+offset_bottom = 62.0
+
+; Container for blue player markers (added by script)
+[node name="PlayerMarkers" type="Control" parent="Timeline"]
+offset_left = 100.0
+offset_top = 12.0
+offset_right = 1180.0
+offset_bottom = 62.0
+
+; Playhead — 5 px wide vertical bar that sweeps left→right
+; Script drives offset_left / offset_right each frame
+[node name="Playhead" type="ColorRect" parent="Timeline"]
+offset_left = 100.0
+offset_top = 10.0
+offset_right = 105.0
+offset_bottom = 64.0
+color = Color(1, 1, 1, 0.85)
+
+; ── HUD labels ────────────────────────────────────────────────────────────────
+[node name="FlipsLabel" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 465.0
+offset_right = 450.0
+offset_bottom = 510.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.95, 0.85, 1)
+text = "Flips: 0 / 6"
+
+[node name="ScoreLabel" type="Label" parent="."]
+offset_left = 830.0
+offset_top = 465.0
+offset_right = 1260.0
+offset_bottom = 510.0
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.95, 0.85, 1)
+text = "Score: 0"
+
+; Floats over the steak — shows PERFECT / GOOD / MISS
+[node name="FeedbackLabel" type="Label" parent="."]
+offset_left = 290.0
+offset_top = 215.0
+offset_right = 990.0
+offset_bottom = 295.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 48
+text = ""
+
+; Big centre overlay — countdown numbers, LISTEN, GO!, YOUR TURN!
+[node name="CountdownLabel" type="Label" parent="."]
+offset_left = 390.0
+offset_top = 120.0
+offset_right = 890.0
+offset_bottom = 240.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 72
+theme_override_colors/font_color = Color(1, 0.92, 0.5, 1)
+text = ""
+
+[node name="PromptLabel" type="Label" parent="."]
+offset_left = 290.0
+offset_top = 515.0
+offset_right = 990.0
+offset_bottom = 558.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.65, 0.60, 0.50, 1)
+text = ""
+
+; ── Timers ────────────────────────────────────────────────────────────────────
+[node name="FeedbackTimer" type="Timer" parent="."]
+wait_time = 0.8
+one_shot = true
+autostart = false
+
+; ── Audio ─────────────────────────────────────────────────────────────────────
+[node name="TickPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = 0.0
+
+[node name="SizzlePlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -3.0
+
+; ── Results overlay ───────────────────────────────────────────────────────────
+[node name="ResultsPanel" type="Panel" parent="."]
+offset_left = 290.0
+offset_top = 90.0
+offset_right = 990.0
+offset_bottom = 640.0
+visible = false
+
+[node name="Margin" type="MarginContainer" parent="ResultsPanel"]
+offset_right = 700.0
+offset_bottom = 550.0
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBox" type="VBoxContainer" parent="ResultsPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ResultTitle" type="Label" parent="ResultsPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(1, 0.92, 0.6, 1)
+text = "Round Complete!"
+
+[node name="ResultScore" type="Label" parent="ResultsPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Score: 0 / 0"
+
+[node name="ResultGrade" type="Label" parent="ResultsPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 44
+text = "⭐⭐⭐"
+
+[node name="ResultBreakdown" type="Label" parent="ResultsPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.8, 0.8, 0.75, 1)
+text = "Perfect: 0   Good: 0   Miss: 0"
+
+[node name="RetryButton" type="Button" parent="ResultsPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+custom_minimum_size = Vector2(230, 55)
+theme_override_font_sizes/font_size = 22
+text = "Try Again"
+
+[node name="NextButton" type="Button" parent="ResultsPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+custom_minimum_size = Vector2(230, 55)
+theme_override_font_sizes/font_size = 22
+text = "Next Order"
